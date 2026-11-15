@@ -5,6 +5,10 @@ on:
     - cron: "*/5 * * * *"
   workflow_dispatch:
 
+concurrency:
+  group: steam-status-refresh
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pages: write
@@ -30,6 +34,7 @@ jobs:
         run: node scripts/fetch-steam-status.mjs pages/steam-status.json
 
       - name: Publish if Steam changed
+        id: steam
         working-directory: pages
         run: |
           git config user.name "github-actions[bot]"
@@ -37,18 +42,41 @@ jobs:
           git add steam-status.json
           if git diff --staged --quiet; then
             echo "Steam status unchanged."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "Refresh Steam last-updated time."
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
       # Pushes made with GITHUB_TOKEN do not trigger another Pages build.
       # Deploy explicitly so the refreshed JSON reaches the public site.
       - name: Upload live site
+        if: steps.steam.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-pages-artifact@v3
         with:
           path: pages
 
+      - name: Wait for uploaded site to be available
+        if: steps.steam.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          GH_RUN_ID: ${{ github.run_id }}
+        run: |
+          for attempt in $(seq 1 12); do
+            artifact_id=$(gh api "repos/$GH_REPO/actions/runs/$GH_RUN_ID/artifacts" --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id') || artifact_id=""
+            if [ -n "$artifact_id" ]; then
+              echo "Site artifact is available: $artifact_id"
+              exit 0
+            fi
+            echo "Waiting for GitHub artifact metadata (attempt $attempt/12)."
+            sleep 5
+          done
+          echo "::error::GitHub did not make the uploaded site artifact available within one minute."
+          exit 1
+
       - name: Deploy refreshed site
+        if: steps.steam.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         id: deployment
         uses: actions/deploy-pages@v4
