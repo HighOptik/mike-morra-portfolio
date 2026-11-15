@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
+    inputs:
+      force_deploy:
+        description: Deploy even if Steam status is unchanged (for testing)
+        type: boolean
+        default: false
 
 concurrency:
   group: steam-status-refresh
@@ -52,13 +57,13 @@ jobs:
       # Pushes made with GITHUB_TOKEN do not trigger another Pages build.
       # Deploy explicitly so the refreshed JSON reaches the public site.
       - name: Upload live site
-        if: steps.steam.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.steam.outputs.changed == 'true' || inputs.force_deploy == true
         uses: actions/upload-pages-artifact@v3
         with:
           path: pages
 
       - name: Wait for uploaded site to be available
-        if: steps.steam.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.steam.outputs.changed == 'true' || inputs.force_deploy == true
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -77,6 +82,6 @@ jobs:
           exit 1
 
       - name: Deploy refreshed site
-        if: steps.steam.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.steam.outputs.changed == 'true' || inputs.force_deploy == true
         id: deployment
         uses: actions/deploy-pages@v4
