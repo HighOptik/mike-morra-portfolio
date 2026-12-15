@@ -31,7 +31,10 @@ export default function Home() {
         <div className="hero-shade" />
         <div className="hero-ui">
           <Nav />
-          <dialog className="brutish-player" ref={player} aria-label="Brutish" onClose={() => setPlaying(false)}>
+          <dialog className="brutish-player" ref={player} aria-label="Brutish" onClose={() => {
+            setPlaying(false);
+            if (document.fullscreenElement === document.documentElement) document.exitFullscreen().catch(() => {});
+          }}>
             <div>
               <strong>Brutish</strong>
               <button onClick={() => player.current?.close()}>Close ×</button>
@@ -72,6 +75,9 @@ export default function Home() {
         <button className="brutish-launch" aria-haspopup="dialog" onClick={() => {
           setPlaying(true);
           player.current?.showModal();
+          if (document.fullscreenEnabled && !document.fullscreenElement) {
+            document.documentElement.requestFullscreen({navigationUI: "hide"}).catch(() => {});
+          }
         }}>
           <span aria-hidden="true">▶</span> Play Brutish
         </button>

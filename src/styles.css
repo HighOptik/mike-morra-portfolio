@@ -853,3 +853,20 @@ body:has(.brutish-player[open]) { overflow: hidden; }
 
 
 .brutish-row { display: flex; justify-content: center; padding: 24px 0 28px; }
+
+html:has(.brutish-player[open]) { overflow: hidden; overscroll-behavior: none; }
+dialog.brutish-player {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.brutish-player > div { padding: 4px 12px; }
+.brutish-player button { padding: 7px 14px; font-size: 14px; }
+.brutish-player iframe { min-height: 0; display: block; }
