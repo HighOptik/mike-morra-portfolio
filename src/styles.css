@@ -847,11 +847,9 @@ code {
   gap: 8px 16px;
   font-size: 15px;
 }
-.brutish-player span { color: var(--muted); font-size: 13px; }
 .brutish-player button { margin-left: auto; font-size: 15px; padding: 7px 13px; }
-.brutish-player a { color: var(--gold); text-decoration: underline; }
 .brutish-player iframe { width: 100%; flex: 1; border: none; }
 body:has(.brutish-player[open]) { overflow: hidden; }
-@media(max-width: 520px) {
-  .brutish-player span { order: 3; width: 100%; }
-}
+
+
+.brutish-row { display: flex; justify-content: center; padding: 24px 0 28px; }

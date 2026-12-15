@@ -30,19 +30,10 @@ export default function Home() {
         />
         <div className="hero-shade" />
         <div className="hero-ui">
-          <div>
-            <Nav />
-            <button className="brutish-launch" aria-haspopup="dialog" onClick={() => {
-              setPlaying(true);
-              player.current?.showModal();
-            }}>
-              <span aria-hidden="true">▶</span> Play Brutish
-            </button>
-          </div>
+          <Nav />
           <dialog className="brutish-player" ref={player} aria-label="Brutish" onClose={() => setPlaying(false)}>
             <div>
-              <a href={brutish} target="_blank" rel="noopener noreferrer">Open standalone ↗</a>
-              <span>Separate browser saves</span>
+              <strong>Brutish</strong>
               <button onClick={() => player.current?.close()}>Close ×</button>
             </div>
             {playing && <iframe src={brutish} title="Brutish" allowFullScreen />}
@@ -76,6 +67,15 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <div className="brutish-row">
+        <button className="brutish-launch" aria-haspopup="dialog" onClick={() => {
+          setPlaying(true);
+          player.current?.showModal();
+        }}>
+          <span aria-hidden="true">▶</span> Play Brutish
+        </button>
+      </div>
 
       <section className="featured-band" id="work">
         <div className="featured-copy">
