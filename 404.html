@@ -76,6 +76,7 @@ body:has(.brutish-player[open]) { overflow: hidden; }
 
 
 html:has(.brutish-player[open]) { overflow: hidden; overscroll-behavior: none; }
+@media (pointer: coarse) and (max-width: 700px), (pointer: coarse) and (max-height: 540px) {
 dialog.brutish-player {
   position: fixed;
   inset: 0;
@@ -90,6 +91,7 @@ dialog.brutish-player {
 }
 .brutish-player > div { padding: 4px 12px; }
 .brutish-player button { padding: 7px 14px; font-size: 14px; }
+}
 .brutish-player iframe { min-height: 0; display: block; }
     </style>
     <dialog class="brutish-player" id="brutish" aria-label="Brutish">
@@ -112,14 +114,18 @@ dialog.brutish-player {
           frame.allowFullscreen = true;
           dialog.append(frame);
           dialog.showModal();
-          if (document.fullscreenEnabled && !document.fullscreenElement) {
+          if (matchMedia('(pointer: coarse) and (max-width: 700px), (pointer: coarse) and (max-height: 540px)').matches && document.fullscreenEnabled && !document.fullscreenElement) {
+            document.documentElement.dataset.brutishFullscreen = 'true';
             document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(() => {});
           }
         };
         dialog.querySelector('button').onclick = () => dialog.close();
         dialog.onclose = () => {
           dialog.querySelector('iframe')?.remove();
-          if (document.fullscreenElement === document.documentElement) document.exitFullscreen().catch(() => {});
+          if (document.documentElement.dataset.brutishFullscreen) {
+              delete document.documentElement.dataset.brutishFullscreen;
+              if (document.fullscreenElement === document.documentElement) document.exitFullscreen().catch(() => {});
+            }
         };
         const row = document.createElement('div');
         row.className = 'brutish-row';
