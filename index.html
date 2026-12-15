@@ -34,5 +34,81 @@
   <body>
     <div id="root"></div>
     
+    <style>
+.brutish-launch, .brutish-player button {
+  background: #ffd080;
+  color: #180e22;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 20px;
+  font: 700 18px system-ui;
+  cursor: pointer;
+}
+.brutish-launch { box-shadow: 0 4px #af5431; }
+.brutish-launch span { margin-right: 6px; font-size: 14px; }
+.brutish-launch:hover, .brutish-player button:hover { background: #ffe7a2; }
+.brutish-player {
+  background: #141321;
+  color: #fff6ea;
+  width: min(1200px, 98vw);
+  height: 95dvh;
+  max-width: none;
+  max-height: none;
+  border: 1px solid #584357;
+  border-radius: 14px;
+  padding: 0;
+}
+.brutish-player::backdrop { background: #090411e8; }
+.brutish-player[open] { display: flex; flex-direction: column; }
+.brutish-player > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  gap: 8px 16px;
+  font-size: 15px;
+}
+.brutish-player span { color: #d7c4b6; font-size: 13px; }
+.brutish-player button { margin-left: auto; font-size: 15px; padding: 7px 13px; }
+.brutish-player a { color: #ffd080; text-decoration: underline; }
+.brutish-player iframe { width: 100%; flex: 1; border: none; }
+body:has(.brutish-player[open]) { overflow: hidden; }
+@media(max-width: 520px) {
+  .brutish-player span { order: 3; width: 100%; }
+}
+
+    </style>
+    <dialog class="brutish-player" id="brutish" aria-label="Brutish">
+      <div>
+        <a href="https://bramble-brawl.ramble-rawl.workers.dev/" target="_blank" rel="noopener noreferrer">Open standalone ↗</a>
+        <span>Separate browser saves</span>
+        <button type="button">Close ×</button>
+      </div>
+    </dialog>
+    <script>
+      (() => {
+        const dialog = document.getElementById('brutish');
+        const button = document.createElement('button');
+        button.className = 'brutish-launch';
+        button.setAttribute('aria-haspopup','dialog');
+        button.innerHTML = '<span aria-hidden="true">▶</span> Play Brutish';
+        button.onclick = () => {
+          const frame = document.createElement('iframe');
+          frame.title = 'Brutish';
+          frame.src = dialog.querySelector('a').href;
+          frame.allowFullscreen = true;
+          dialog.append(frame);
+          dialog.showModal();
+        };
+        dialog.querySelector('button').onclick = () => dialog.close();
+        dialog.onclose = () => dialog.querySelector('iframe')?.remove();
+        const place = () => {
+          const nav = document.querySelector('.hero-ui .nav');
+          if (nav && !button.isConnected) nav.after(button);
+        };
+        new MutationObserver(place).observe(document.getElementById('root'), {childList:true,subtree:true});
+        place();
+      })();
+    </script>
   </body>
 </html>
