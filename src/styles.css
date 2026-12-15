@@ -855,6 +855,7 @@ body:has(.brutish-player[open]) { overflow: hidden; }
 .brutish-row { display: flex; justify-content: center; padding: 24px 0 28px; }
 
 html:has(.brutish-player[open]) { overflow: hidden; overscroll-behavior: none; }
+@media (pointer: coarse) and (max-width: 700px), (pointer: coarse) and (max-height: 540px) {
 dialog.brutish-player {
   position: fixed;
   inset: 0;
@@ -869,4 +870,5 @@ dialog.brutish-player {
 }
 .brutish-player > div { padding: 4px 12px; }
 .brutish-player button { padding: 7px 14px; font-size: 14px; }
+}
 .brutish-player iframe { min-height: 0; display: block; }

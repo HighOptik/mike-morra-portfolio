@@ -33,7 +33,10 @@ export default function Home() {
           <Nav />
           <dialog className="brutish-player" ref={player} aria-label="Brutish" onClose={() => {
             setPlaying(false);
-            if (document.fullscreenElement === document.documentElement) document.exitFullscreen().catch(() => {});
+            if (document.documentElement.dataset.brutishFullscreen) {
+              delete document.documentElement.dataset.brutishFullscreen;
+              if (document.fullscreenElement === document.documentElement) document.exitFullscreen().catch(() => {});
+            }
           }}>
             <div>
               <strong>Brutish</strong>
@@ -75,7 +78,8 @@ export default function Home() {
         <button className="brutish-launch" aria-haspopup="dialog" onClick={() => {
           setPlaying(true);
           player.current?.showModal();
-          if (document.fullscreenEnabled && !document.fullscreenElement) {
+          if (matchMedia('(pointer: coarse) and (max-width: 700px), (pointer: coarse) and (max-height: 540px)').matches && document.fullscreenEnabled && !document.fullscreenElement) {
+            document.documentElement.dataset.brutishFullscreen = 'true';
             document.documentElement.requestFullscreen({navigationUI: "hide"}).catch(() => {});
           }
         }}>
