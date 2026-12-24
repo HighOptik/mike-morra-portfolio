@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import Footer from "../components/Footer";
 import FeaturedCarousel from "../components/FeaturedCarousel";
 import ItchEmbed from "../components/ItchEmbed";
@@ -8,18 +8,12 @@ import { asset, experience, projects, site } from "../data/site";
 const jobTone = ["tone-magma", "tone-plasma", "tone-gold"] as const;
 
 export default function Home() {
-  const player = useRef<HTMLDialogElement>(null);
-  const [playing, setPlaying] = useState(false);
   const brutish = "https://bramble-brawl.ramble-rawl.workers.dev/";
   const featured = projects.find((p) => p.featured) ?? projects[0];
 
   useEffect(() => {
     const id = window.location.hash.replace(/^#/, "");
-    if (!id) {
-      player.current?.showModal();
-      setPlaying(true);
-      return;
-    }
+    if (!id) return;
     const t = window.setTimeout(() => scrollToId(id), 0);
     return () => window.clearTimeout(t);
   }, []);
@@ -35,13 +29,6 @@ export default function Home() {
         <div className="hero-shade" />
         <div className="hero-ui">
           <Nav />
-          <dialog className="brutish-player" ref={player} aria-label="Brutish" onClose={() => setPlaying(false)}>
-            <div>
-              <strong>Brutish</strong>
-              <button onClick={() => player.current?.close()}>Close ×</button>
-            </div>
-            {playing && <iframe src={brutish} title="Brutish" allowFullScreen />}
-          </dialog>
           <div className="hero-copy">
             <p className="kicker">
               {site.role}
@@ -71,6 +58,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <iframe id="brutish" src={brutish} title="Brutish" allowFullScreen />
 
       <section className="featured-band" id="work">
         <div className="featured-copy">
