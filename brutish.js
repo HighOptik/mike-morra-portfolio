@@ -31,11 +31,35 @@ class BrutishPlayer extends HTMLElement {
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && !document.fullscreenElement) update(false);
     }, options);
+    const origin = new URL(frame.src).origin;
+    let running = false;
+    const focusGame = () => frame.contentWindow.focus();
+    window.addEventListener('message', e => {
+      if (e.source !== frame.contentWindow || e.origin !== origin || e.data?.type !== 'brutish-run') return;
+      running = e.data.active === true;
+      if (running) focusGame();
+    }, options);
+    frame.addEventListener('load', () => { running = false; }, options);
+    const recover = event => {
+      if (!running || event.altKey || event.ctrlKey || event.metaKey || document.hidden) return;
+      if (![document.body,document.documentElement,button,frame].includes(event.target)) return;
+      if (!/^(Arrow(Up|Down|Left|Right)|Key[WASD]|Shift(Left|Right)|Space)$/.test(event.code)) return;
+      if (event.target === button && event.code === 'Space') return;
+      const box = frame.getBoundingClientRect();
+      if (box.bottom < innerHeight*.25 || box.top > innerHeight*.75) return;
+      event.preventDefault();
+      focusGame();
+      frame.contentWindow.postMessage({type:'brutish-key',code:event.code,down:event.type==='keydown',repeat:event.repeat},origin);
+    };
+    window.addEventListener('keydown', recover, options);
+    window.addEventListener('keyup', recover, options);
+    document.addEventListener('fullscreenchange', () => { if (running) focusGame(); }, options);
     button.onclick = async () => {
       if (document.fullscreenElement === panel) {
         await document.exitFullscreen();
       } else if (panel.classList.contains('expanded')) {
         update(false);
+        if (running) focusGame();
       } else {
         // Keep the iframe mounted when native fullscreen isn't available.
         update(true);
