@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { createElement, useEffect } from "react";
 import Footer from "../components/Footer";
 import FeaturedCarousel from "../components/FeaturedCarousel";
 import ItchEmbed from "../components/ItchEmbed";
@@ -8,7 +8,6 @@ import { asset, experience, projects, site } from "../data/site";
 const jobTone = ["tone-magma", "tone-plasma", "tone-gold"] as const;
 
 export default function Home() {
-  const brutish = "https://bramble-brawl.ramble-rawl.workers.dev/";
   const featured = projects.find((p) => p.featured) ?? projects[0];
 
   useEffect(() => {
@@ -59,7 +58,7 @@ export default function Home() {
         </div>
       </section>
 
-      <iframe id="brutish" src={brutish} title="Brutish" allowFullScreen />
+      {createElement('brutish-player', {id: 'brutish'})}
 
       <section className="featured-band" id="work">
         <div className="featured-copy">

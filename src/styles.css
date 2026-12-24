@@ -813,15 +813,3 @@ code {
     font-size: 4.2rem;
   }
 }
-
-#brutish {
-  display: block;
-  box-sizing: border-box;
-  width: min(1200px, calc(100% - 32px));
-  height: min(800px, 86vh);
-  height: min(800px, 86svh);
-  margin: clamp(16px, 3vw, 40px) auto;
-  border: 1px solid #584357;
-  border-radius: 14px;
-  background: #141321;
-}
