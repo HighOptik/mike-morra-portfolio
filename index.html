@@ -30,35 +30,21 @@
     </script>
     <script type="module" crossorigin src="/mike-morra-portfolio/assets/index-592d5610.js"></script>
     <link rel="stylesheet" href="/mike-morra-portfolio/assets/index-7aec1fce.css">
+  <link rel="stylesheet" href="/mike-morra-portfolio/brutish.css">
+    <script defer src="/mike-morra-portfolio/brutish.js"></script>
   </head>
   <body>
     <div id="root"></div>
     
-    <style>
-#brutish {
-  display: block;
-  box-sizing: border-box;
-  width: min(1200px, calc(100% - 32px));
-  height: min(800px, 86vh);
-  height: min(800px, 86svh);
-  margin: clamp(16px, 3vw, 40px) auto;
-  border: 1px solid #584357;
-  border-radius: 14px;
-  background: #141321;
-}
-    </style>
     <script>
       (() => {
         const root = document.getElementById('root');
         const embedGame = () => {
           const work = root.querySelector('.featured-band');
           if (!work || document.getElementById('brutish')) return;
-          const frame = document.createElement('iframe');
-          frame.id = 'brutish';
-          frame.title = 'Brutish';
-          frame.src = 'https://bramble-brawl.ramble-rawl.workers.dev/';
-          frame.allowFullscreen = true;
-          work.before(frame);
+          const player = document.createElement('brutish-player');
+          player.id = 'brutish';
+          work.before(player);
         };
         new MutationObserver(embedGame).observe(root, {childList: true, subtree: true});
         embedGame();
