@@ -15,7 +15,11 @@ export default function Home() {
 
   useEffect(() => {
     const id = window.location.hash.replace(/^#/, "");
-    if (!id) return;
+    if (!id) {
+      player.current?.showModal();
+      setPlaying(true);
+      return;
+    }
     const t = window.setTimeout(() => scrollToId(id), 0);
     return () => window.clearTimeout(t);
   }, []);
@@ -31,13 +35,7 @@ export default function Home() {
         <div className="hero-shade" />
         <div className="hero-ui">
           <Nav />
-          <dialog className="brutish-player" ref={player} aria-label="Brutish" onClose={() => {
-            setPlaying(false);
-            if (document.documentElement.dataset.brutishFullscreen) {
-              delete document.documentElement.dataset.brutishFullscreen;
-              if (document.fullscreenElement === document.documentElement) document.exitFullscreen().catch(() => {});
-            }
-          }}>
+          <dialog className="brutish-player" ref={player} aria-label="Brutish" onClose={() => setPlaying(false)}>
             <div>
               <strong>Brutish</strong>
               <button onClick={() => player.current?.close()}>Close ×</button>
@@ -73,19 +71,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <div className="brutish-row">
-        <button className="brutish-launch" aria-haspopup="dialog" onClick={() => {
-          setPlaying(true);
-          player.current?.showModal();
-          if (matchMedia('(pointer: coarse) and (max-width: 700px), (pointer: coarse) and (max-height: 540px)').matches && document.fullscreenEnabled && !document.fullscreenElement) {
-            document.documentElement.dataset.brutishFullscreen = 'true';
-            document.documentElement.requestFullscreen({navigationUI: "hide"}).catch(() => {});
-          }
-        }}>
-          <span aria-hidden="true">▶</span> Play Brutish
-        </button>
-      </div>
 
       <section className="featured-band" id="work">
         <div className="featured-copy">

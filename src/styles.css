@@ -814,7 +814,7 @@ code {
   }
 }
 
-.brutish-launch, .brutish-player button {
+.brutish-player button {
   background: var(--gold);
   color: var(--night);
   border: 0;
@@ -823,9 +823,7 @@ code {
   font: 700 18px var(--display);
   cursor: pointer;
 }
-.brutish-launch { box-shadow: 0 4px #af5431; }
-.brutish-launch span { margin-right: 6px; font-size: 14px; }
-.brutish-launch:hover, .brutish-player button:hover { background: #ffe7a2; }
+.brutish-player button:hover { background: #ffe7a2; }
 .brutish-player {
   background: #141321;
   color: var(--ink);
@@ -852,7 +850,6 @@ code {
 body:has(.brutish-player[open]) { overflow: hidden; }
 
 
-.brutish-row { display: flex; justify-content: center; padding: 24px 0 28px; }
 
 html:has(.brutish-player[open]) { overflow: hidden; overscroll-behavior: none; }
 @media (pointer: coarse) and (max-width: 700px), (pointer: coarse) and (max-height: 540px) {
