@@ -35,81 +35,33 @@
     <div id="root"></div>
     
     <style>
-.brutish-player button {
-  background: #ffd080;
-  color: #180e22;
-  border: 0;
-  border-radius: 9px;
-  padding: 12px 20px;
-  font: 700 18px system-ui;
-  cursor: pointer;
-}
-.brutish-player button:hover { background: #ffe7a2; }
-.brutish-player {
-  background: #141321;
-  color: #fff6ea;
-  width: min(1200px, 98vw);
-  height: 95dvh;
-  max-width: none;
-  max-height: none;
+#brutish {
+  display: block;
+  box-sizing: border-box;
+  width: min(1200px, calc(100% - 32px));
+  height: min(800px, 86vh);
+  height: min(800px, 86svh);
+  margin: clamp(16px, 3vw, 40px) auto;
   border: 1px solid #584357;
   border-radius: 14px;
-  padding: 0;
+  background: #141321;
 }
-.brutish-player::backdrop { background: #090411e8; }
-.brutish-player[open] { display: flex; flex-direction: column; }
-.brutish-player > div {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  padding: 10px 16px;
-  gap: 8px 16px;
-  font-size: 15px;
-}
-.brutish-player button { margin-left: auto; font-size: 15px; padding: 7px 13px; }
-.brutish-player iframe { width: 100%; flex: 1; border: none; }
-body:has(.brutish-player[open]) { overflow: hidden; }
-
-
-
-html:has(.brutish-player[open]) { overflow: hidden; overscroll-behavior: none; }
-@media (pointer: coarse) and (max-width: 700px), (pointer: coarse) and (max-height: 540px) {
-dialog.brutish-player {
-  position: fixed;
-  inset: 0;
-  margin: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  border: none;
-  border-radius: 0;
-  overflow: hidden;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-}
-.brutish-player > div { padding: 4px 12px; }
-.brutish-player button { padding: 7px 14px; font-size: 14px; }
-}
-.brutish-player iframe { min-height: 0; display: block; }
     </style>
-    <dialog class="brutish-player" id="brutish" aria-label="Brutish">
-      <div>
-        <strong>Brutish</strong>
-        <button type="button">Close ×</button>
-      </div>
-    </dialog>
     <script>
       (() => {
-        const dialog = document.getElementById('brutish');
-        if (location.hash || !/^\/mike-morra-portfolio(?:\/(?:index\.html)?)?$/.test(location.pathname)) return;
-        const frame = document.createElement('iframe');
-        frame.title = 'Brutish';
-        frame.src = 'https://bramble-brawl.ramble-rawl.workers.dev/';
-        frame.allowFullscreen = true;
-        dialog.append(frame);
-        dialog.querySelector('button').onclick = () => dialog.close();
-        dialog.onclose = () => frame.remove();
-        dialog.showModal();
-        frame.focus();
+        const root = document.getElementById('root');
+        const embedGame = () => {
+          const work = root.querySelector('.featured-band');
+          if (!work || document.getElementById('brutish')) return;
+          const frame = document.createElement('iframe');
+          frame.id = 'brutish';
+          frame.title = 'Brutish';
+          frame.src = 'https://bramble-brawl.ramble-rawl.workers.dev/';
+          frame.allowFullscreen = true;
+          work.before(frame);
+        };
+        new MutationObserver(embedGame).observe(root, {childList: true, subtree: true});
+        embedGame();
       })();
     </script>
   </body>
