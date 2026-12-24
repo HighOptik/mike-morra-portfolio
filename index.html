@@ -35,8 +35,7 @@
     <div id="root"></div>
     
     <style>
-.brutish-row { display: flex; justify-content: center; padding: 24px 0 28px; }
-.brutish-launch, .brutish-player button {
+.brutish-player button {
   background: #ffd080;
   color: #180e22;
   border: 0;
@@ -45,9 +44,7 @@
   font: 700 18px system-ui;
   cursor: pointer;
 }
-.brutish-launch { box-shadow: 0 4px #af5431; }
-.brutish-launch span { margin-right: 6px; font-size: 14px; }
-.brutish-launch:hover, .brutish-player button:hover { background: #ffe7a2; }
+.brutish-player button:hover { background: #ffe7a2; }
 .brutish-player {
   background: #141321;
   color: #fff6ea;
@@ -103,39 +100,16 @@ dialog.brutish-player {
     <script>
       (() => {
         const dialog = document.getElementById('brutish');
-        const button = document.createElement('button');
-        button.className = 'brutish-launch';
-        button.setAttribute('aria-haspopup','dialog');
-        button.innerHTML = '<span aria-hidden="true">▶</span> Play Brutish';
-        button.onclick = () => {
-          const frame = document.createElement('iframe');
-          frame.title = 'Brutish';
-          frame.src = 'https://bramble-brawl.ramble-rawl.workers.dev/';
-          frame.allowFullscreen = true;
-          dialog.append(frame);
-          dialog.showModal();
-          if (matchMedia('(pointer: coarse) and (max-width: 700px), (pointer: coarse) and (max-height: 540px)').matches && document.fullscreenEnabled && !document.fullscreenElement) {
-            document.documentElement.dataset.brutishFullscreen = 'true';
-            document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(() => {});
-          }
-        };
+        if (location.hash || !/^\/mike-morra-portfolio(?:\/(?:index\.html)?)?$/.test(location.pathname)) return;
+        const frame = document.createElement('iframe');
+        frame.title = 'Brutish';
+        frame.src = 'https://bramble-brawl.ramble-rawl.workers.dev/';
+        frame.allowFullscreen = true;
+        dialog.append(frame);
         dialog.querySelector('button').onclick = () => dialog.close();
-        dialog.onclose = () => {
-          dialog.querySelector('iframe')?.remove();
-          if (document.documentElement.dataset.brutishFullscreen) {
-              delete document.documentElement.dataset.brutishFullscreen;
-              if (document.fullscreenElement === document.documentElement) document.exitFullscreen().catch(() => {});
-            }
-        };
-        const row = document.createElement('div');
-        row.className = 'brutish-row';
-        row.append(button);
-        const place = () => {
-          const work = document.querySelector('.featured-band');
-          if (work && !row.isConnected) work.before(row);
-        };
-        new MutationObserver(place).observe(document.getElementById('root'), {childList:true,subtree:true});
-        place();
+        dialog.onclose = () => frame.remove();
+        dialog.showModal();
+        frame.focus();
       })();
     </script>
   </body>
